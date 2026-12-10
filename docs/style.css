@@ -1,1 +1,173 @@
-:root{--green:#174a3c;--ink:#172820;--muted:#55695e;--line:#cfdbd3;font:16px/1.5 "DM Sans",system-ui,sans-serif;color:var(--ink);background:#f1f4f0}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header,.hero{background:var(--green);color:white}.bar{max-width:68rem;margin:auto;padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:750;font-size:1.3rem}.brand small{display:block;font-size:.78rem;font-weight:450;color:#d8e7dd}main{width:min(100%,33rem);margin:2.5rem auto}.wide{width:min(94%,68rem)}.hero{padding:2.1rem 1.6rem 3rem;border-radius:18px 18px 0 0}.hero p{margin:.3rem 0;color:#dae8e1}h1{font-size:clamp(2.4rem,5vw,3.3rem);line-height:1.12;letter-spacing:-.04em;margin:.6rem 0}h2{font-size:1.4rem;line-height:1.25;margin:0}h3{font-size:1rem}.panel,dialog{background:white;border:1px solid var(--line);padding:1.65rem;border-radius:16px}.hero~.panel,nav{margin-top:-1.1rem;position:relative}.panel p{color:var(--muted)}button,input,select{font:inherit;border-radius:.55rem}button{cursor:pointer;font-weight:650;background:var(--green);color:white;border:1px solid transparent;padding:.68rem 1.05rem}button:disabled{opacity:.6;cursor:wait}button.secondary,nav button.secondary{background:white;color:var(--green);border-color:var(--line)}.outline{border-color:#a6c4b9}label{display:grid;gap:.3rem;font-weight:600;font-size:.9rem}input,select{width:100%;padding:.62rem .72rem;border:1px solid #9baea3;color:var(--ink);background:white}form{display:grid;gap:1rem}.pin{font-size:1.75rem;letter-spacing:.48em;text-align:center}.toolbar,.actions,nav{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}.toolbar{margin-bottom:1.3rem}.toolbar h2{margin-right:auto}nav{background:#fff;border-radius:15px;padding:.65rem;margin-bottom:1rem}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.75rem;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:.82rem;background:#f5f7f4}td button{font-size:.83rem;padding:.35rem .55rem;margin:2px}.stats{display:flex;gap:1rem;flex-wrap:wrap;margin:.8rem 0 1.2rem;color:var(--muted)}.stats b{font-size:1.4rem;color:var(--green)}#notice{position:relative;z-index:1;margin:0 0 1.6rem;background:#fffae8;color:#624819;padding:1rem;border-radius:8px}.event{display:flex;justify-content:space-between;padding:.65rem 0;border-bottom:1px solid var(--line)}dialog{width:min(93%,28rem);color:var(--ink)}dialog::backdrop{background:#12372b88}#newFields{display:grid;gap:1rem}#formError{margin:0;color:#9c3529}button:focus-visible,input:focus-visible{outline:3px solid #84bca9;outline-offset:2px}@media(max-width:600px){main,.wide{width:100%;margin:0}.hero{border-radius:0}.panel{min-height:40vh;padding:1.35rem}.bar{padding:1.1rem 1.4rem}.toolbar h2{width:100%}.toolbar label{flex:1}.panel button{min-height:44px}nav{margin-left:8px;margin-right:8px}#signin{width:100%}}
+/* Trường Mầm non Hồng Ân Xuân Lộc — Zalo Blue Theme & Animations */
+:root {
+  --brand: #0068ff;
+  --brand-dark: #0056d6;
+  --brand-deep: #004ec2;
+  --brand-soft: #eef5ff;
+  --surface-bg: #f4f7fb;
+  --card-border: #e2eaf4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--surface-bg);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-surface {
+  background: #ffffff;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(0, 104, 255, 0.04);
+}
+
+.kpi-card {
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 104, 255, 0.09);
+}
+
+.modal-backdrop {
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(5px);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideDownToast {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-down {
+  animation: slideDownToast 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastTimer {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.toast-progress-bar {
+  animation: toastTimer 3.5s linear forwards;
+}
+
+/* Face ID Checkmark Animation */
+.faceid-ring {
+  stroke-dasharray: 226;
+  stroke-dashoffset: 226;
+  animation: faceidCircle 0.55s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.faceid-check {
+  stroke-dasharray: 64;
+  stroke-dashoffset: 64;
+  animation: faceidTick 0.38s cubic-bezier(0.65, 0, 0.35, 1) 0.42s forwards;
+}
+
+.faceid-pulse {
+  animation: faceidGlow 1.1s ease-out 0.45s forwards;
+}
+
+@keyframes faceidCircle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes faceidTick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes faceidGlow {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.28;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+
+/* Underline-only password input */
+.pin-underline-input {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid #cbd5e1;
+  border-radius: 0;
+  transition: border-color 0.2s ease;
+}
+
+.pin-underline-input:focus {
+  outline: none;
+  border-bottom-color: var(--brand);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #qr-print-area,
+  #qr-print-area * {
+    visibility: visible;
+  }
+  #qr-print-area {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
